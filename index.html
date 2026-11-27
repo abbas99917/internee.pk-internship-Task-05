@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fc">
+    <title>ChatFlow - Messaging App</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- Brand -->
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2>ChatFlow<span>.</span></h2>
+            </div>
+
+            <!-- Search -->
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search conversations...">
+                <span>⌘ K</span>
+            </div>
+
+            <!-- Sidebar Heading -->
+            <div class="section-heading">
+                <h3>MESSAGES</h3>
+                <button class="new-chat-btn" aria-label="New chat">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="chat-filters">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Unread</button>
+                <button class="filter-btn">Groups</button>
+            </div>
+
+            <!-- Conversation List -->
+            <div class="conversation-list">
+
+                <div class="conversation active">
+                    <div class="avatar avatar-purple">
+                        AM
+                        <span class="online-dot"></span>
+                    </div>
+
+                    <div class="conversation-info">
+                        <div class="conversation-top contact" data-id="1">
+                            <h4>Alex Morgan</h4>
+                            <span>10:42 AM</span>
+                        </div>
+                        <div class="conversation-bottom">
+                            <p>That sounds amazing!</p>
+                            <span class="unread-count">2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conversation">
+                    <div class="avatar avatar-orange">
+                        SJ
+                        <span class="online-dot"></span>
+                    </div>
+
+                    <div class="conversation-info">
+                        <div class="conversation-top contact" data-id="2">
+                            <h4>Sarah Johnson</h4>
+                            <span>09:30 AM</span>
+                        </div>
+                        <div class="conversation-bottom">
+                            <p>Can you send the files?</p>
+                            <span class="unread-count">8</span>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conversation">
+                    <div class="avatar avatar-green">DM</div>
+
+                    <div class="conversation-info">
+                        <div class="conversation-top contact" data-id="3">
+                            <h4>David Miller</h4>
+                            <span>Yesterday</span>
+                        </div>
+                        <div class="conversation-bottom">
+                            <p>Thanks for your help!</p>
+                            <span class="unread-count">3</span>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conversation">
+                    <div class="avatar avatar-pink">EW</div>
+
+                    <div class="conversation-info">
+                        <div class="conversation-top contact" data-id="4">
+                            <h4>Emma Wilson</h4>
+                            <span>Yesterday</span>
+                        </div>
+                        <div class="conversation-bottom">
+                            <p>See you tomorrow.</p>
+                            <span class="unread-count">1</span>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conversation">
+                    <div class="avatar avatar-blue">JD</div>
+
+                    <div class="conversation-info">
+                        <div class="conversation-top contact" data-id="5">
+                            <h4>James Davis</h4>
+                            <span>Monday</span>
+                        </div>
+                        <div class="conversation-bottom">
+                            <p>Let's work on this.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="conversation">
+                    <div class="avatar avatar-blue">AB</div>
+
+                    <div class="conversation-info">
+                        <div class="conversation-top contact" data-id="6">
+                            <h4>Muhammad Abbas</h4>
+                            <span>Monday</span>
+                        </div>
+                        <div class="conversation-bottom">
+                            <p>Let's work on this.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar avatar-profile">MA</div>
+
+                    <div class="profile-info">
+                        <h4>Muhammad Abbas</h4>
+                        <p>Available</p>
+                    </div>
+
+                    <button class="more-btn" aria-label="More options">
+                        <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CHAT AREA -->
+        <main class="chat-main">
+
+            <!-- Chat Header -->
+            <header class="chat-header">
+
+                
+
+              <div class="chat-user">
+
+    <button id="backToContacts" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div class="avatar avatar-purple" id="profileInitials">
+        AM
+        <span class="online-dot"></span>
+    </div>
+
+    <div class="chat-user-info">
+        <h4 id="chatName">Alex Morgan</h4>
+        <p><span class="status-dot"></span> Active now</p>
+    </div>
+
+</div>
+
+                <div class="header-actions">
+                    <button aria-label="Voice call"> <i class="fa-solid fa-phone"></i> </button>
+                    <button aria-label="Video call"><i class="fa-solid fa-video"></i></button>
+                    <button aria-label="More options"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                </div>
+
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+
+            </header>
+
+
+            <!-- Messages Area -->
+            <section class="messages-area" aria-label="Chat messages">
+
+                <div class="date-divider">
+                    <span>Today, November 27</span>
+                </div>
+
+                <!-- Received Message -->
+                <div class="message received">
+                    <div class="avatar avatar-purple message-avatar">AM</div>
+
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            Hey! How are you doing today?
+                        </div>
+                        <span class="message-time">10:35 AM</span>
+                    </div>
+                </div>
+
+                <!-- Sent Message -->
+                
+
+                <!-- Received Message -->
+                <div class="message received">
+                    <div class="avatar avatar-purple message-avatar">AM</div>
+
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            That's interesting! What are you building?
+                        </div>
+                        <span class="message-time">10:39 AM</span>
+                    </div>
+                </div>
+
+                <!-- Sent Message -->
+             
+
+                <!-- Received Message -->
+                <div class="message received">
+                    <div class="avatar avatar-purple message-avatar">AM</div>
+
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            That sounds amazing! Can't wait to see the final result.
+                        </div>
+                        <span class="message-time">10:42 AM</span>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Message Input -->
+            <footer class="message-footer">
+                <form class="message-form">
+
+                    <div class="input-wrapper">
+
+                        <button type="button" class="attachment-btn" aria-label="Attach file"><i class="fa-solid fa-paperclip"></i></button>
+
+                        <input type="text" id="messageInput" placeholder="Type your message here..." autocomplete="off" aria-label="Message">
+
+                        <button type="button" class="emoji-btn"aria-label="Emoji"> <i class="fa-regular fa-face-smile"></i></button>
+                    </div>
+
+                    <button type="submit" class="send-btn"> <span>Send</span> <i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+
+                <p class="input-hint">Press <kbd>Enter</kbd> to send your message</p>
+            </footer>
+        </main>
+    </div>
+
+
+    <script src="script.js" defer></script>
+</body>
+</html>
