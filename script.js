@@ -192,17 +192,34 @@ const profileInitials = document.querySelector("#profileInitials");
 contacts.forEach((item) => {
     item.addEventListener("click", () => {
 
-        
-    activeConversationId = Number(item.dataset.id);
+        // Active class switching
+        document.querySelectorAll(".conversation").forEach((chat) => {
+            chat.classList.remove("active");
+        });
 
-    activeChat = conversations.find((chat) => {
-    return chat.id === activeConversationId;
-    });
+        item.closest(".conversation").classList.add("active");
 
-    chatName.textContent = activeChat.name;
-    renderMessages();
+        // Switch conversation
+        activeConversationId = Number(item.dataset.id);
 
-    document.querySelector(".app-container").classList.add("mobile-chat-open");
+        activeChat = conversations.find((chat) => {
+            return chat.id === activeConversationId;
+        });
+
+        // Update chat name
+        chatName.textContent = activeChat.name;
+
+        // Update profile initials
+        const words = activeChat.name.split(" ");
+        profileInitials.textContent =
+            (words[0][0] + words[1][0]).toUpperCase();
+
+        // Render messages
+        renderMessages();
+
+        // Mobile chat screen
+        document.querySelector(".app-container")
+            .classList.add("mobile-chat-open");
 
     });
 });
